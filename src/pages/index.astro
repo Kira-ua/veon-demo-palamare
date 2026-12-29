@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Shapes from "../components/Shapes.astro";
+import Trichology from "../components/Trichology.astro";
+import Studio from "../components/Studio.astro";
+import Education from "../components/Education.astro";
+import Contacts from "../components/Contacts.astro";
+import QuickBar from "../components/QuickBar.astro";
+import Footer from "../components/Footer.astro";
+import { emailText, socials } from "../data/content";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  name: "Palamare",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Щирецька, 36, ТВК «Південний», ТЦ «Будмаркет», маг. 43", addressLocality: "Львів", addressCountry: "UA" },
+  telephone: "+380672646216",
+  email: emailText,
+  openingHours: ["Mo-Sa 09:00-20:00", "Su 09:00-15:00"],
+  founder: { "@type": "Person", name: "Юлія Паламар" },
+  sameAs: socials.map(([, href]) => href),
+};
+---
+<Base
+  lang="uk"
+  title="Студія волосся у Львові — стрижки й трихологія | Palamare"
+  description="Студія сестер Паламар у Львові: стрижки від Expert стилістів і Юлії Паламар, фарбування, консультація трихолога Ольги Паламар. Ціни та онлайн-запис."
+>
+  <Fragment slot="head">
+    <meta property="og:image" content={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/og.jpg`} data-rec="SEO-R006" />
+    <script type="application/ld+json" data-rec="SEO-R004" is:inline set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Shapes />
+  <Trichology />
+  <Studio />
+  <Education />
+  <Contacts />
+  <Fragment slot="footer"><QuickBar /><Footer /></Fragment>
+</Base>

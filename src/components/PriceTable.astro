@@ -1,0 +1,45 @@
+---
+// Real table with th. In a narrow container every row restacks: name, then performer and price pairs.
+// Explicit roles keep table semantics when CSS changes display.
+import type { Table } from "../data/content";
+import { t } from "../data/typo";
+interface Props { table: Table; caption: string; }
+const { table, caption } = Astro.props;
+---
+<div class="prices">
+  <table role="table">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead role="rowgroup"><tr role="row">{table.head.map((h) => <th role="columnheader" scope="col">{h}</th>)}</tr></thead>
+    <tbody role="rowgroup">
+      {table.rows.map((row) => (
+        <tr role="row">
+          <th role="rowheader" scope="row">{t(row[0])}</th>
+          {row.slice(1).map((c, i) => (
+            <td role="cell"><span class="who" aria-hidden="true">{table.head[i + 1]}</span>{c === "—" ? <span class="none"><span aria-hidden="true">—</span><span class="visually-hidden">немає в прайсі</span></span> : <span class="sum">{t(c)}</span>}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .prices { container-type: inline-size; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: var(--space-16) var(--space-24) var(--space-16) 0; text-align: left; vertical-align: baseline; font-weight: var(--weight-body); }
+  th:last-child, td:last-child { padding-right: 0; }
+  tr { border-bottom: 1px solid var(--table-rule, var(--color-border)); }
+  thead th { padding-block: var(--space-8); font-size: var(--text-small); line-height: 1.3; color: var(--table-muted, var(--color-text-muted)); }
+  thead th:not(:first-child), td { width: var(--price-col, 10.5rem); }
+  tbody th { line-height: 1.35; }
+  .sum { font-weight: var(--weight-strong); white-space: nowrap; }
+  .who { display: none; }
+  @container (max-width: 30rem) {
+    table, tbody { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-16); padding-block: var(--space-16); }
+    th, td, th:last-child, td:last-child { padding: 0; }
+    thead th:not(:first-child), td { width: auto; }
+    tbody th { grid-column: 1 / -1; font-weight: var(--weight-strong); }
+    .who { display: block; font-size: var(--text-small); line-height: 1.3; color: var(--table-muted, var(--color-text-muted)); }
+  }
+</style>

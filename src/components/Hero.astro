@@ -1,0 +1,60 @@
+---
+import { Picture } from "astro:assets";
+import Link from "./Link.astro";
+import photo from "../assets/photos/sestry.jpg";
+import { links } from "../data/content";
+import { t } from "../data/typo";
+---
+<section id="hero" class="hero" data-rec="U-R001">
+  <div class="field" aria-hidden="true"></div>
+  <div class="container copy">
+    <h1 data-rec="SEO-R002"><span>Студія волосся</span> <span>двох сестер</span> <span>у Львові</span></h1>
+    <div class="offer">
+      <p><span class="who">{t("Юлія Паламар веде стрижки й фарбування,")}</span> <span class="who">{t("Ольга\u00a0Паламар — трихологію.")}</span></p>
+      <div class="actions">
+        <Link class="btn btn--primary" href={links.booking} rec="U-R019">Записатися онлайн</Link>
+        <Link class="btn btn--outline" href={links.phone} rec="U-R004">Зателефонувати</Link>
+      </div>
+      <a class="link" href="#trykholohiya">{t("Турбує випадіння чи шкіра голови?")}</a>
+    </div>
+  </div>
+  <figure class="photo" data-rec="P-R001,SEO-R006">
+    <Picture src={photo} formats={["avif", "webp"]} widths={[390, 480, 640, 780, 900]} sizes="(min-width: 47.5rem) min(62vw, 900px), 100vw" alt="Сестри Ольга та Юлія Паламар сміються, дивлячись одна на одну" loading="eager" fetchpriority="high" decoding="async" quality={78} />
+    <span class="line" aria-hidden="true"></span>
+  </figure>
+</section>
+<style>
+  .hero { position: relative; display: flex; flex-direction: column; background: var(--color-field); color: var(--color-on-field); padding-top: calc(var(--header-h) + var(--space-16)); }
+  .copy { display: contents; }
+  h1 { text-wrap: balance; }
+  h1 span { display: block; }
+  h1, .offer { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+  .offer { order: 2; padding-block: var(--space-16) var(--space-24); }
+  .photo { position: relative; margin-top: var(--space-24); aspect-ratio: 3 / 2; container-type: size; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .offer .who { display: block; }
+  .offer .link { white-space: nowrap; }
+  @media (max-width: 22.4375rem) { .offer .link { font-size: var(--text-small); } }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-16); margin-block: var(--space-16) var(--space-8); }
+
+  /* The parting: 48.5% of the photo width at its foot, leaning 15 degrees. */
+  .line { --half: 4px; --foot: 48.5cqw; --head: calc(48.5cqw + 100cqh * var(--slant)); position: absolute; inset: 0; background: var(--color-bg); clip-path: polygon(calc(var(--head) - var(--half)) 0, calc(var(--head) + var(--half)) 0, calc(var(--foot) + var(--half)) 100%, calc(var(--foot) - var(--half)) 100%); animation: part var(--dur-line) var(--ease-out) both; }
+  @keyframes part { from { clip-path: polygon(calc(var(--head) - var(--half)) 0, calc(var(--head) + var(--half)) 0, calc(var(--head) + var(--half)) 0, calc(var(--head) - var(--half)) 0); } }
+
+  @media (min-width: 47.5rem) {
+    .hero { --hero-h: 40rem; --photo-top: 16.25rem; --photo-w: min(58%, calc((var(--hero-h) - var(--photo-top)) * 1.5), 900px); display: block; min-height: var(--hero-h); padding-top: 0; background: var(--color-bg); }
+    .field { --foot: calc(100% - var(--photo-w) * .515); position: absolute; inset: 0; background: var(--color-field); clip-path: polygon(0 0, calc(var(--foot) + var(--hero-h) * var(--slant)) 0, var(--foot) 100%, 0 100%); }
+    .copy { position: relative; z-index: var(--z-raised); display: flex; flex-direction: column; justify-content: space-between; min-height: var(--hero-h); padding-block: calc(var(--header-h) + var(--space-16)) var(--space-32); pointer-events: none; }
+    h1, .offer { width: auto; margin-inline: 0; pointer-events: auto; }
+    .offer .link { font-size: var(--text-small); }
+    .offer { max-width: 15.5rem; padding-block: var(--space-24) 0; }
+    .photo { position: absolute; right: 0; bottom: 0; width: var(--photo-w); margin: 0; }
+    .line { --half: 5px; }
+  }
+  @media (min-width: 67.5rem) {
+    .hero { --hero-h: clamp(45rem, 100svh, 67.5rem); --photo-top: 19.75rem; --photo-w: min(62%, calc((var(--hero-h) - var(--photo-top)) * 1.5), 900px); }
+    .copy { padding-block: calc(var(--header-h) + var(--space-32)) var(--space-32); }
+    .offer { max-width: 20.625rem; }
+    .offer .link { font-size: var(--text-body); }
+  }
+</style>

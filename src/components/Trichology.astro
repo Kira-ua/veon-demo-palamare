@@ -1,0 +1,101 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import Link from "./Link.astro";
+import PriceTable from "./PriceTable.astro";
+import foam from "../assets/photos/pina.jpg";
+import { lengthCare, links, procedures } from "../data/content";
+import { t } from "../data/typo";
+const steps = [
+  ["Огляд.", "Трихолог розглядає шкіру голови й волосся мікрокамерою."],
+  ["Пояснення.", "Ви дізнаєтеся, що показала діагностика."],
+  ["Програма.", "Ольга складає індивідуальну програму й підбирає засоби для догляду."],
+];
+const terms = [["Тривалість", "1,5 години"], ["Первинна консультація", "2000 грн"], ["Вторинна", "1000 грн"]];
+---
+<Section id="trykholohiya" class="tricho on-field" rec="U-R007,U-R010">
+  <div class="field" data-enter aria-hidden="true"></div>
+  <div class="container inner">
+    <div class="head">
+      <h2>{t("Півтори години з трихологом Ольгою Паламар")}</h2>
+      <p class="lead">{t("Випадіння, ламкість, лупа: спершу діагностика, потім програма догляду.")}</p>
+    </div>
+    <div class="body">
+      <Picture src={foam} formats={["avif", "webp"]} widths={[390, 640, 780, 1152]} sizes="(min-width: 85rem) 644px, (min-width: 67.5rem) 48vw, 100vw" alt={t("Миття волосся: руки в піні масажують шкіру голови")} loading="lazy" quality={76} />
+      <div class="visit">
+        <p class="zoom"><span class="figure">×50–200</span> <span class="zoom-note">{t("збільшення мікрокамери під час комп'ютерної трихоскопії")}</span></p>
+        <h3>Як проходить консультація</h3>
+        <ul role="list">{steps.map(([b, s]) => <li><strong>{b}</strong> {t(s)}</li>)}</ul>
+      </div>
+    </div>
+    <dl class="terms">{terms.map(([k, v]) => <div><dt>{k}</dt><dd>{t(v)}</dd></div>)}</dl>
+    <div class="book" data-rec="U-R002">
+      <p class="prep">{t("Помийте голову напередодні ввечері.")}</p>
+      <div>
+        <div class="actions">
+          <Link class="btn btn--primary" href={links.booking} rec="U-R019">{t("Записатися на консультацію")}</Link>
+          <Link class="btn btn--outline" href={links.phone} rec="U-R004">Зателефонувати</Link>
+        </div>
+        <p class="hint">{t("В онлайн-записі оберіть консультацію трихолога.")}</p>
+      </div>
+    </div>
+    <details>
+      <summary>Процедури та ціни</summary>
+      <div class="lists">
+        <PriceTable table={procedures} caption="Процедури та ціни" />
+        <PriceTable table={lengthCare} caption="Догляд за довжиною" />
+      </div>
+    </details>
+  </div>
+</Section>
+<style>
+  .tricho { position: relative; padding-block: var(--space-112) var(--section); color: var(--color-on-field); --table-rule: var(--color-rule-on-field); --table-muted: var(--color-on-field); }
+  /* Olive ground cut by the 15 degree line; --drop is the height the line travels. */
+  .field { --drop: 10.5rem; --lean: calc(var(--drop) * var(--slant)); --from: 0%; position: absolute; inset: 0; background: var(--color-field); clip-path: polygon(calc(var(--from) + var(--lean)) 0, 200% 0, 200% 100%, var(--from) 100%, var(--from) var(--drop)); transition: clip-path var(--dur-field) var(--ease-out); }
+  :global(.js) .field:not(.is-in) { --from: 100%; }
+  .inner { position: relative; }
+  .lead { margin-top: var(--space-24); }
+  .body { display: grid; gap: var(--space-32); margin-top: var(--space-48); }
+  .body > * { min-width: 0; }
+  .body :global(picture) { margin-inline: calc(-1 * var(--gutter)); }
+  .body :global(img) { width: 100%; }
+  .figure { display: block; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-figure); line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .zoom-note { display: block; margin-top: var(--space-12); max-width: 34ch; }
+  h3 { margin-top: var(--space-32); }
+  ul { display: grid; gap: var(--space-12); margin-top: var(--space-12); max-width: 46ch; }
+  .terms { display: grid; margin-top: var(--space-48); border-block: 1px solid var(--color-rule-on-field); }
+  .terms > div { padding-block: var(--space-16); }
+  .terms > div + div { border-top: 1px solid var(--color-rule-on-field); }
+  dd { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .book { display: grid; gap: var(--space-24); margin-top: var(--space-32); }
+  .prep { font-size: var(--text-lead); line-height: 1.45; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+  .hint { margin-top: var(--space-12); }
+  details { margin-top: var(--space-48); border-block: 1px solid var(--color-rule-on-field); }
+  summary { min-height: 60px; padding-block: var(--space-16); font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-lead); line-height: 1.4; cursor: pointer; }
+  summary:active { transform: translateY(1px); }
+  @media (hover: hover) { summary:hover { text-decoration: underline; text-underline-offset: .25em; } }
+  .lists { display: grid; gap: var(--space-32); padding-bottom: var(--space-32); }
+  .lists :global(tbody tr:last-child) { border-bottom: 0; }
+
+  @media (min-width: 47.5rem) {
+    .terms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .terms > div { padding-block: var(--space-24); }
+    .terms > div + div { border-top: 0; border-left: 1px solid var(--color-rule-on-field); padding-left: var(--space-24); }
+    .body :global(picture) { margin-inline: 0; }
+    .body :global(img) { border-radius: var(--radius-photo); }
+    .field { --drop: 32rem; }
+    .head { margin-left: 20%; }
+  }
+  @media (min-width: 67.5rem) {
+    .tricho { padding-top: var(--section-wide); }
+    .field { --drop: 68rem; }
+    .head { margin-left: calc((100% + var(--space-24)) / 4); }
+    .body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-48); align-items: center; margin-top: var(--space-72); }
+    .body :global(picture), .body :global(img) { height: 100%; }
+    .body :global(img) { object-fit: cover; }
+    .book { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-48); }
+    .lists { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-72); }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .field:not(.is-in) { --from: 0%; } }
+</style>

@@ -1,0 +1,64 @@
+---
+import Link from "./Link.astro";
+import Mark from "./Mark.astro";
+import { links, nav, phoneText } from "../data/content";
+---
+<span class="sentinel" data-top-sentinel aria-hidden="true"></span>
+<header class="header" data-rec="U-R003,U-R018,P-R004">
+  <div class="container bar">
+    <a class="logo" href="#hero" aria-label="PALAMÁRE. Palamare, на початок сторінки" data-home><Mark /><span class="wordmark">PALAMÁRE</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>Меню</button>
+    <div class="panel" id="menu" data-menu>
+      <nav aria-label="Головне меню">
+        <ul>{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+      <Link class="phone" href={links.phone} rec="U-R004">{phoneText}</Link>
+      <Link class="btn btn--primary book" href={links.booking} rec="U-R019">Записатися онлайн</Link>
+    </div>
+  </div>
+</header>
+<style>
+  .sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 8px; }
+  .header { position: fixed; inset: 0 0 auto; z-index: var(--z-nav); color: var(--color-text); }
+  .header::before { content: ""; position: absolute; inset: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+  :global(.is-scrolled) .header::before, :global(.menu-open) .header::before, :global(html:not(.js)) .header::before { opacity: 1; }
+  .bar { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); }
+  .logo { display: inline-flex; align-items: center; gap: var(--space-12); min-height: 44px; text-decoration: none; }
+  .logo:active { transform: translateY(1px); }
+  .wordmark { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: 1.125rem; line-height: 1; letter-spacing: .2em; }
+  .menu-btn { min-height: 44px; min-width: 6.5rem; padding: var(--space-8) var(--space-16); border: 2px solid var(--color-primary); border-radius: var(--radius); background: transparent; font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; cursor: pointer; }
+  .menu-btn:active { transform: translateY(1px); }
+  .phone { white-space: nowrap; text-decoration: none; font-variant-numeric: tabular-nums; }
+  ul a, .phone { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+  ul a:active, .phone:active { transform: translateY(1px); }
+  @media (hover: hover) {
+    .menu-btn:hover { background: var(--color-primary); color: var(--color-on-primary); }
+    ul a:hover, .phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+  }
+
+  @media (max-width: 22.4375rem) { .logo { gap: var(--space-8); } .wordmark { font-size: 1rem; letter-spacing: .14em; } .menu-btn { min-width: 0; } }
+  @media (max-width: 67.4375rem) {
+    .panel { position: fixed; inset: var(--header-h) 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); overflow-y: auto; padding: var(--space-32) var(--gutter) var(--space-48); background: var(--color-bg); }
+    :global(.js) .panel { visibility: hidden; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
+    :global(.js.menu-open) .panel { visibility: visible; opacity: 1; }
+    nav { align-self: stretch; }
+    li { border-bottom: 1px solid var(--color-border); }
+    ul a { display: flex; min-height: 60px; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); }
+    .phone { font-size: var(--text-lead); }
+    :global(html:not(.js)) .panel { position: static; padding: 0 0 var(--space-16); gap: var(--space-8); }
+  }
+  :global(html:not(.js)) .header { position: relative; }
+  :global(html:not(.js)) .menu-btn { display: none; }
+  :global(html:not(.js)) .bar { flex-wrap: wrap; }
+
+  @media (min-width: 67.5rem) {
+    .menu-btn { display: none; }
+    .panel, ul { display: flex; align-items: center; }
+    .panel { gap: var(--space-24); }
+    ul { gap: var(--space-24); }
+    ul a, .phone { font-size: 1rem; }
+    .phone { display: none; font-weight: var(--weight-strong); }
+    .book { min-height: 46px; font-size: 1rem; }
+  }
+  @media (min-width: 80rem) { .phone { display: inline-flex; } }
+</style>

@@ -1,0 +1,52 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import Link from "./Link.astro";
+import FutureLink from "./FutureLink.astro";
+import photo from "../assets/photos/navchannya.jpg";
+import { futureNote, links } from "../data/content";
+import { t } from "../data/typo";
+---
+<Section id="navchannya" class="education on-dark" rec="U-R008,U-R010">
+  <div class="container grid">
+    <Picture src={photo} formats={["avif", "webp"]} widths={[390, 536, 780, 1072]} sizes="(min-width: 85rem) 533px, (min-width: 67.5rem) 40vw, 100vw" alt={t("Стилістка сушить волосся клієнтці феном і круглою щіткою")} loading="lazy" quality={74} />
+    <div class="text">
+      <h2>{t("Вчимо майстрів і радимо власникам")}</h2>
+      <p class="lead">{t("Цей розділ для перукарів і тих, хто веде б'юті-бізнес.")}</p>
+      <div class="row">
+        <h3>Підвищення кваліфікації</h3>
+        <div>
+          <p>{t("Індивідуальна робота для майстрів перукарства. Юлія Паламар — тренерка з жіночих форм стрижок, Ольга Паламар — авторка курсу з трихології.")}</p>
+          <Link class="link" href={links.education} rec="W-R013">{t("Написати про навчання")}</Link>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Менторство</h3>
+        <div>
+          <p>{t("Консультації Юлії Паламар для майбутніх і діючих власників.")}</p>
+          <Link class="link" href={links.mentoring}>{t("Написати про менторство")}</Link>
+        </div>
+      </div>
+      <p class="note">{t("Програму та умови уточнюйте в Instagram.")}</p>
+      <FutureLink note={futureNote} inline>Програми навчання</FutureLink>
+    </div>
+  </div>
+</Section>
+<style>
+  .education { padding-block: var(--section); }
+  .grid { display: grid; gap: var(--space-48); }
+  .grid > * { min-width: 0; }
+  .grid :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-photo); }
+  .lead { margin-top: var(--space-24); }
+  .row { display: grid; gap: var(--space-8); padding-block: var(--space-24) var(--space-16); border-top: 1px solid var(--color-rule-on-dark); }
+  .lead + .row { margin-top: var(--space-48); }
+  .row .link { color: var(--color-accent-on-dark); }
+  .note { padding-top: var(--space-24); border-top: 1px solid var(--color-rule-on-dark); }
+  @media (min-width: 47.5rem) {
+    .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-32); align-items: center; }
+  }
+  @media (min-width: 67.5rem) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-72); }
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-24); }
+  }
+</style>

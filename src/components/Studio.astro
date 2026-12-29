@@ -1,0 +1,63 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import olha from "../assets/photos/olha.jpg";
+import yuliia from "../assets/photos/yuliia.jpg";
+import team from "../assets/photos/komanda.jpg";
+import { futureNote } from "../data/content";
+import { t } from "../data/typo";
+const sisters = [
+  { cls: "olha", src: olha, name: "Ольга Паламар", role: "співвласниця, трихолог-консультант", text: "Очолює напрямок трихології. Авторка курсу з трихології, бренд-технолог Orising та Aliokap.", link: ["До консультації", "#trykholohiya"], alt: "Ольга Паламар, трихолог-консультант", rec: undefined },
+  { cls: "yuliia", src: yuliia, name: "Юлія Паламар", role: "засновниця, CEO", text: "Очолює напрямок перукарства. Понад 20 років у професії, тренерка з жіночих форм стрижок.", link: ["До послуг і цін", "#poslugy"], alt: "Юлія Паламар, засновниця студії", rec: "U-R011" },
+];
+const facts = ["Працюємо у Львові з 2009 року.", "Зберігаємо рецепт вашого фарбування від першого візиту.", "Сортуємо сміття й зменшуємо використання пластику."];
+---
+<Section id="studiya" class="studio" rec="U-R010">
+  <div class="container">
+    <h2>{t("Тільки перукарство і трихологія")}</h2>
+    <div class="sisters">
+      {sisters.map((s) => (
+        <article class={s.cls} data-rec={s.rec}>
+          <Picture src={s.src} formats={["avif", "webp"]} widths={[320, 420, 560]} sizes="(min-width: 80rem) 352px, (min-width: 47.5rem) 45vw, 100vw" alt={s.alt} loading="lazy" quality={78} />
+          <div class="bio">
+            <h3>{s.name}</h3>
+            <p class="role">{s.role}</p>
+            <p>{t(s.text)}</p>
+            <a class="link" href={s.link[1]}>{t(s.link[0])}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <Picture class="team" src={team} formats={["avif", "webp"]} widths={[390, 780, 1080, 1312, 1920]} sizes="(min-width: 88rem) 1312px, 100vw" alt={t("Команда студії Palamare в чорному одязі")} loading="lazy" quality={72} />
+    <ul class="facts" role="list">{facts.map((f) => <li>{t(f)}</li>)}</ul>
+    <FutureLink note={futureNote} inline>Команда та вакансії</FutureLink>
+  </div>
+</Section>
+<style>
+  .studio { padding-block: var(--section-wide) var(--section); }
+  h2 { max-width: 12em; }
+  .sisters { display: grid; gap: var(--space-48); margin-block: var(--space-48) var(--space-72); }
+  article { display: grid; gap: var(--space-24); min-width: 0; align-content: start; }
+  article :global(img) { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-photo); }
+  .role { margin-block: var(--space-4) var(--space-12); color: var(--color-accent-text); }
+  .bio .link { margin-top: var(--space-8); }
+  .bio p { max-width: 40ch; }
+  .team { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-photo); }
+  .facts { display: grid; margin-block: var(--space-24) var(--space-16); }
+  .facts li { padding-block: var(--space-8); max-width: 38ch; }
+
+  @media (min-width: 47.5rem) {
+    .sisters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .olha { padding-right: var(--space-24); }
+    .yuliia { padding-left: var(--space-24); border-left: 2px solid var(--color-text); }
+    .facts { grid-template-columns: 3fr 5fr 4fr; gap: var(--space-24); }
+    .facts li { padding-block: 0; }
+  }
+  /* The portraits meet at the straight border, as on the first screen; words stand outside. */
+  @media (min-width: 80rem) {
+    article { grid-template-columns: minmax(0, 1fr) 22rem; align-items: end; }
+    .yuliia { grid-template-columns: 22rem minmax(0, 1fr); }
+    .olha .bio { order: -1; }
+  }
+</style>

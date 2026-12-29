@@ -1,0 +1,55 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import Link from "./Link.astro";
+import curls from "../assets/photos/forma-kucheri.jpg";
+import bob from "../assets/photos/forma-bob.jpg";
+import graduated from "../assets/photos/forma-graduiovana.jpg";
+import fringe from "../assets/photos/forma-kare.jpg";
+import crop from "../assets/photos/forma-kombinovana.jpg";
+import { links } from "../data/content";
+import { t } from "../data/typo";
+const shapes = [
+  [curls, "Довгі кучері", "Довге руде кучеряве волосся, вигляд спереду"],
+  [bob, "Класичний боб", "Світлий гладкий боб нижче підборіддя"],
+  [graduated, "Градуйована форма", "Коротка градуйована стрижка на рудому волоссі з довгою гривкою"],
+  [fringe, "Каре з довгою гривкою", "Темне коротке каре з гривкою, що спадає на обличчя"],
+  [crop, "Коротка комбінована", "Коротка темна стрижка з об'ємом на маківці"],
+] as const;
+---
+<Section id="roboty" class="shapes on-dark" rec="P-R001">
+  <div class="container head">
+    <h2>{t("П'ять форм для розмови з майстром")}</h2>
+    <p class="lead">{t("Фото показують форму стрижки. Збережіть ту, що подобається, і покажіть на візиті.")}</p>
+  </div>
+  <ul class="rail" role="list" aria-label="Форми стрижок" tabindex="0" data-rail data-enter>
+    {shapes.map(([src, name, alt], i) => (
+      <li style={`--i:${i}`}>
+        <figure>
+          <Picture src={src} formats={["avif", "webp"]} widths={[240, 300, 394]} sizes="(min-width: 67.5rem) 240px, 68vw" alt={t(alt)} loading="lazy" quality={78} />
+          <figcaption>{t(name)}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <div class="container action"><Link class="btn btn--light" href={links.booking} rec="U-R019">Записатися онлайн</Link></div>
+</Section>
+<style>
+  .shapes { padding-block: var(--section); }
+  h2 { max-width: 12em; }
+  .lead { margin-top: var(--space-24); }
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(68%, 246px); gap: var(--space-16); margin-top: var(--space-48); padding-inline: var(--gutter); padding-block: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
+  .rail:focus-visible { outline-offset: -3px; }
+  li { scroll-snap-align: start; min-width: 0; }
+  li :global(img) { width: 100%; aspect-ratio: 394 / 700; object-fit: cover; border-radius: var(--radius-photo-small); }
+  figcaption { margin-top: var(--space-12); line-height: 1.35; }
+  .action { margin-top: var(--space-32); }
+
+  @media (min-width: 67.5rem) {
+    .rail { --step: 2rem; width: min(100% - 2 * var(--gutter), var(--container)); margin: var(--space-32) auto 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 240px)); justify-content: space-between; gap: var(--space-24); overflow: visible; }
+    li { padding-top: calc((4 - var(--i)) * var(--step)); transition: transform var(--dur-steps) var(--ease-out); transition-delay: calc(var(--i) * 60ms); }
+    :global(.js) .rail:not(.is-in) li { transform: translateY(calc(var(--i) * var(--step))); }
+    .action { margin-top: var(--space-48); }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .rail:not(.is-in) li { transform: none; } }
+</style>

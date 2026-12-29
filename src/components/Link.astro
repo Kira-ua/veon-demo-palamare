@@ -1,0 +1,7 @@
+---
+// Anchor used for buttons and text links. External http links open in a new tab and say so.
+interface Props { href: string; class?: string; rec?: string; [attr: string]: unknown; }
+const { href, class: cls, rec, ...rest } = Astro.props;
+const external = href.startsWith("http");
+---
+<a href={href} class={cls} {...rest} data-rec={rec} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}><slot />{external && <span class="visually-hidden">&nbsp;(відкриється в новій вкладці)</span>}</a>

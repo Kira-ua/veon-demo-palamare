@@ -1,0 +1,49 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import Link from "./Link.astro";
+import photo from "../assets/photos/fasad.jpg";
+import { emailText, links, phoneText } from "../data/content";
+import { t } from "../data/typo";
+---
+<Section id="kontakty" class="contacts" rec="U-R020,P-R002,SEO-R005">
+  <div class="container">
+    <h2>Шукайте зелені двері</h2>
+    <div class="grid">
+      <Picture src={photo} formats={["avif", "webp"]} widths={[390, 580, 780, 1160]} sizes="(min-width: 88rem) 755px, (min-width: 67.5rem) 57vw, 100vw" alt={t("Фасад студії Palamare: темна стіна з вивіскою та зелені вхідні двері")} loading="lazy" quality={76} />
+      <dl class="info">
+        <div><dt>Адреса</dt><dd>{t("м. Львів, вул. Щирецька, 36, ТВК «Південний», ТЦ «Будмаркет», маг. 43")}</dd></div>
+        <div><dt>Орієнтир</dt><dd>{t("Вхід між басейнами.")}</dd></div>
+        <div><dt>Графік</dt><dd class="hours"><span>Понеділок–субота</span> <span>09:00–20:00</span> <span>Неділя</span> <span>09:00–15:00</span></dd></div>
+      </dl>
+      <dl class="book" data-rec="U-R002">
+        <div><dt>{t("Стрижка або консультація")}</dt><dd><Link class="btn btn--primary" href={links.booking} rec="U-R019">Записатися онлайн</Link></dd></div>
+        <div><dt>Фарбування</dt><dd><Link class="link phone" href={links.phone} rec="U-R004">{phoneText}</Link></dd></div>
+      </dl>
+      <div class="more">
+        <Link class="btn btn--outline" href={links.route}>Прокласти маршрут</Link>
+        <p><span class="mail-label">E-mail</span> <Link class="link" href={links.email} rec="U-R004">{emailText}</Link></p>
+      </div>
+    </div>
+  </div>
+</Section>
+<style>
+  .contacts { padding-block: var(--section); }
+  .grid { display: grid; gap: var(--space-32); margin-top: var(--space-48); }
+  .grid > * { min-width: 0; }
+  .grid :global(img) { width: 100%; aspect-ratio: 1160 / 570; object-fit: cover; border-radius: var(--radius-photo-small); }
+  dt, .mail-label { color: var(--color-text-muted); font-size: var(--text-small); }
+  .mail-label { display: block; }
+  .info > div { padding-block: var(--space-16); border-top: 1px solid var(--color-border); }
+  .info > div:first-child { padding-top: 0; border-top: 0; }
+  .hours { display: grid; grid-template-columns: max-content max-content; gap: 0 var(--space-24); font-variant-numeric: tabular-nums; }
+  .book { display: grid; gap: var(--space-24); }
+  .book dd { margin-top: var(--space-8); }
+  .phone { min-height: 52px; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); white-space: nowrap; }
+  .more { display: grid; gap: var(--space-24); justify-items: start; }
+  @media (min-width: 47.5rem) { .book { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 67.5rem) {
+    .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-48) var(--space-72); }
+    .grid :global(img) { border-radius: var(--radius-photo); }
+  }
+</style>

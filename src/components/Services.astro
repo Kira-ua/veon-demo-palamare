@@ -1,0 +1,76 @@
+---
+import Section from "./Section.astro";
+import Link from "./Link.astro";
+import FutureLink from "./FutureLink.astro";
+import PriceTable from "./PriceTable.astro";
+import { coloring, futureNote, haircuts, links } from "../data/content";
+import { t } from "../data/typo";
+---
+<Section id="poslugy" class="services" rec="U-R002,U-R005">
+  <div class="container">
+    <h2>{t("Стрижка онлайн, фарбування — дзвінком")}</h2>
+    <p class="lead">{t("Оберіть послугу й майстра. Ціни вказано в гривнях.")}</p>
+    <div class="zones">
+      <div class="cuts">
+        <h3>Стрижки та укладки</h3>
+        <div class="tabs" role="tablist" aria-label="Для кого послуга">
+          {haircuts.map((g, i) => <button type="button" role="tab" id={`tab-${g.id}`} aria-controls={g.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{t(g.label)}</button>)}
+        </div>
+        <div class="panels">
+          {haircuts.map((g, i) => (
+            <div class:list={["tab-panel", { "is-active": i === 0 }]} role="tabpanel" id={g.id} aria-labelledby={`tab-${g.id}`}>
+              <p class="group">{g.label}</p>
+              {g.tables.map((table) => <PriceTable table={table} caption={`${g.label}: ${table.head[0].toLowerCase()}`} />)}
+              {g.duration && <p class="note">{t("Стрижка триває 1–1,5 години.")}</p>}
+              <Link class="btn btn--primary" href={links.booking} rec="U-R019">Записатися онлайн</Link>
+            </div>
+          ))}
+        </div>
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="color">
+        <h3>Фарбування</h3>
+        <PriceTable table={coloring} caption="Фарбування" />
+        <p class="note">{t("Адміністратор уточнить довжину волосся й побажання, щоб розрахувати час.")}</p>
+        <Link class="btn btn--outline" href={links.phone} rec="U-R004">{t("Зателефонувати щодо фарбування")}</Link>
+      </div>
+    </div>
+    <FutureLink note={futureNote} inline>Повний прайс</FutureLink>
+  </div>
+</Section>
+<style>
+  .services { padding-block: var(--section); }
+  h2 { max-width: 15em; }
+  .lead { margin-top: var(--space-24); }
+  .zones { display: grid; gap: var(--space-72); margin-block: var(--space-48) var(--space-32); }
+  .zones > * { min-width: 0; }
+  .divider { display: none; }
+  .note { margin-block: var(--space-16) var(--space-24); color: var(--color-text-muted); max-width: 40ch; }
+  .color :global(.prices) { margin-top: var(--space-16); }
+
+  .tabs { position: relative; display: flex; gap: var(--space-24); margin-block: var(--space-16) var(--space-8); }
+  @media (max-width: 22.4375rem) { .tabs { gap: var(--space-12); font-size: var(--text-small); } }
+  .tabs button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--color-text-muted); white-space: nowrap; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--color-text); }
+  .tabs button:active { transform: translateY(1px); }
+  @media (hover: hover) { .tabs button:hover { color: var(--color-text); } }
+  .tabs::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100px; height: 3px; background: var(--color-accent-text); transform-origin: 0 50%; transform: translateX(var(--x, 0)) scaleX(var(--w, .7)); transition: transform var(--dur-fast) var(--ease-out); }
+  .group { display: none; font-weight: var(--weight-strong); }
+  .tab-panel > :global(.prices + .prices) { margin-top: var(--space-24); }
+  .tab-panel > :global(.prices + .btn) { margin-top: var(--space-24); }
+
+  :global(html:not(.js)) .tabs { display: none; }
+  :global(html:not(.js)) .group { display: block; margin-top: var(--space-32); }
+  :global(.js) .tab-panel:not(.is-active) { display: none; }
+  :global(.js) .tab-panel.is-active { animation: appear var(--dur-fast) var(--ease-out); }
+  @keyframes appear { from { opacity: 0; } }
+
+  @media (min-width: 67.5rem) {
+    .zones { grid-template-columns: minmax(0, 7fr) auto minmax(0, 5fr); gap: var(--space-24); }
+    .divider { display: block; width: 6.5rem; height: 24.25rem; background: var(--color-text); clip-path: polygon(calc(100% - 2px) 0, 100% 0, 2px 100%, 0 100%); }
+    /* The tallest list keeps the height, so switching never moves the page. */
+    :global(.js) .panels { display: grid; }
+    :global(.js) .tab-panel { grid-area: 1 / 1; }
+    :global(.js) .tab-panel:not(.is-active) { display: block; visibility: hidden; }
+  }
+</style>

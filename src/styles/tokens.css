@@ -1,0 +1,87 @@
+/* Hallmark · shape: one parting line, two sides · genre: modern-minimal · theme: custom · job: book · idea: "Одна линия делит голову на две стороны: по одну работает Юлия, по другую Ольга" · vibe: "bold olive field, two laughing sisters"
+ * paper: #F4F2F6 · accent: #5E6117 on the #939733 field · display: Geologica · body: Golos Text · hero: olive field cut at 15deg, headline top left, sisters' photo bleeding off the bottom right corner · nav: mark and name, five anchors, phone, booking · footer: plum contact sheet, hours first · imagery: client photos · signature: the line between two laughing faces
+ * axes: light/geometric-sans/chromatic-olive · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, the price tables compete with the two booking channels; each table ends in its own action and the slanted rule separates the channels */
+/* Design tokens. Source of truth: design/concept.md and design/tokens.json. */
+:root {
+  --color-bg: #F4F2F6;
+  --color-surface: #FCFBFD;
+  --color-text: #2A1F2C;
+  --color-text-muted: #655A68;
+  --color-field: #939733;
+  --color-on-field: #2A1F2C;
+  --color-rule-on-field: #5B5630;
+  --color-accent: #5E6117;
+  --color-accent-ink: #FCFBFD;
+  --color-accent-text: #5E6117;
+  --color-dark: #2A1F2C;
+  --color-on-dark: #F4F2F6;
+  --color-accent-on-dark: #D9DDA0;
+  --color-light-hover: #F4F2F6;
+  --color-rule-on-dark: #5D4F61;
+  --color-primary: #2A1F2C;
+  --color-on-primary: #FCFBFD;
+  --color-primary-hover: #46364A;
+  --color-border: #CFC8D2;
+  --color-focus: #2A1F2C;
+  --color-focus-on-dark: #D9DDA0;
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --text-hero: clamp(2.5rem, 6.4vw, 6rem);
+  --text-section: clamp(2rem, 4.2vw, 3.75rem);
+  --text-title: clamp(1.375rem, 2vw, 1.75rem);
+  --text-lead: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-figure: clamp(3.5rem, 8.4vw, 7.5rem);
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-72: 4.5rem;
+  --space-112: 7rem;
+  --space-160: 10rem;
+  --gutter: 1rem;
+  --section: var(--space-72);
+  --section-wide: var(--space-72);
+  --container: 82rem;
+  --header-h: 4rem;
+
+  --radius: 14px 3px 14px 3px;
+  --radius-photo: 56px 0 56px 0;
+  --radius-photo-small: 28px 0 28px 0;
+  --slant: .268;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-fast: 200ms;
+  --dur-hover: 250ms;
+  --dur-field: 500ms;
+  --dur-steps: 600ms;
+  --dur-line: 800ms;
+
+  --z-raised: 1;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-tooltip: 600;
+  --z-skip: 700;
+}
+@media (min-width: 47.5rem) {
+  :root { --gutter: 2rem; --section: var(--space-112); --section-wide: var(--space-112); --header-h: 4.75rem; --dur-field: 700ms; }
+}
+@media (min-width: 67.5rem) {
+  :root { --section-wide: var(--space-160); }
+}
+@media (min-width: 85rem) {
+  :root { --gutter: 4rem; }
+}
+@media (max-width: 22.4375rem) {
+  :root { --text-hero: 2.1875rem; }
+}
